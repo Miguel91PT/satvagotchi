@@ -1,0 +1,305 @@
+{
+  "entities": {
+    "CompanionProfile": {
+      "title": "CompanionProfile",
+      "description": "Per-user Satvagotchi companion state, daily 16 Points adherence, vitality meters, orbital radius, and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid (immutable)."
+        },
+        "companionName": {
+          "type": "string",
+          "description": "Display name of the user's pixel-art companion (1-30 chars)."
+        },
+        "includeMalePoints": {
+          "type": "boolean",
+          "description": "Whether male-specific Points 2 and 4 are shown in Daily Care and 16 Points."
+        },
+        "includePurnimaAmavasya": {
+          "type": "boolean",
+          "description": "Optional Purnima and Amavasya fasting hints for full-timers/sannyasiis."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether the user completed the 2-step onboarding."
+        },
+        "physicalVitality": {
+          "type": "integer",
+          "description": "Body / Annamaya vitality meter (0-100)."
+        },
+        "psychicVitality": {
+          "type": "integer",
+          "description": "Mind / Manomaya vitality meter (0-100)."
+        },
+        "spiritualVitality": {
+          "type": "integer",
+          "description": "Soul / Atman vitality meter (0-100)."
+        },
+        "orbitalRadius": {
+          "type": "integer",
+          "description": "Orbital distance from Cosmic Nucleus (100 outer edge to 0 Cosmic Merger)."
+        },
+        "dayStartPhysical": {
+          "type": "integer",
+          "description": "Baseline physical vitality at the start of lastActiveDayKey for clean undo math (0-100)."
+        },
+        "dayStartPsychic": {
+          "type": "integer",
+          "description": "Baseline psychic vitality at the start of lastActiveDayKey for clean undo math (0-100)."
+        },
+        "dayStartSpiritual": {
+          "type": "integer",
+          "description": "Baseline spiritual vitality at the start of lastActiveDayKey for clean undo math (0-100)."
+        },
+        "dayStartOrbitalRadius": {
+          "type": "integer",
+          "description": "Baseline orbital radius at the start of lastActiveDayKey for clean undo math (0-100)."
+        },
+        "dayStartSadhanas": {
+          "type": "integer",
+          "description": "Baseline Sadhanas count at the start of lastActiveDayKey for clean undo math."
+        },
+        "incarnationNumber": {
+          "type": "integer",
+          "description": "Current Life # (starts at 1, increments upon Rebirth or new Sadvipra Cycle)."
+        },
+        "daysLivedInCurrentLife": {
+          "type": "integer",
+          "description": "Number of days lived in the current incarnation."
+        },
+        "closestRadiusInCurrentLife": {
+          "type": "integer",
+          "description": "Smallest orbital radius achieved during the current incarnation (0-100)."
+        },
+        "sadhanasInCurrentLife": {
+          "type": "integer",
+          "description": "Total Sadhana sessions logged in the current incarnation."
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Consecutive active practice days."
+        },
+        "lotusCrowns": {
+          "type": "integer",
+          "description": "Permanent Lotus Crown badges earned by reaching Cosmic Merger (Radius = 0)."
+        },
+        "rebirthPending": {
+          "type": "boolean",
+          "description": "True when all three vitality meters reached 0 and the Rebirth Modal awaits user confirmation."
+        },
+        "muktiPending": {
+          "type": "boolean",
+          "description": "True when orbital radius reached 0 and the Cosmic Merger celebration awaits confirmation."
+        },
+        "lastActiveDayKey": {
+          "type": "string",
+          "description": "Logical Brahma Muhurta (4:00 AM reset) sadhana day key in YYYY-MM-DD format."
+        },
+        "samkalpaDone": {
+          "type": "boolean",
+          "description": "Morning Samkalpa (Iron Determination) completed today."
+        },
+        "waterHygieneDone": {
+          "type": "boolean",
+          "description": "Point 1 Water Hygiene checked today."
+        },
+        "vyapakaSlots": {
+          "type": "array",
+          "description": "Point 5 Vyapaka Shaoca completed slots today (up to 4 slot IDs)."
+        },
+        "fullBathDone": {
+          "type": "boolean",
+          "description": "Point 6 Full Bath checked today."
+        },
+        "sentientFoodDone": {
+          "type": "boolean",
+          "description": "Point 7 Sentient / Sattvika Food checked today."
+        },
+        "fastingModeActive": {
+          "type": "boolean",
+          "description": "Point 8 Upavasa / Ekadashi Fasting Mode active today."
+        },
+        "morningSadhanaDone": {
+          "type": "boolean",
+          "description": "Point 9 Morning Sadhana checked today."
+        },
+        "eveningSadhanaDone": {
+          "type": "boolean",
+          "description": "Point 9 Evening Sadhana checked today."
+        },
+        "csdkConductDone": {
+          "type": "boolean",
+          "description": "Point 16 Conduct Rules checked today."
+        },
+        "csdkSeminarDone": {
+          "type": "boolean",
+          "description": "Point 16 Seminar / Study checked today."
+        },
+        "csdkDutyDone": {
+          "type": "boolean",
+          "description": "Point 16 Duty / Service checked today."
+        },
+        "csdkKiirtanaDone": {
+          "type": "boolean",
+          "description": "Point 16 Kiirtana checked today."
+        },
+        "weeklyDharmacakraWeekKey": {
+          "type": "string",
+          "description": "ISO Monday-Sunday week key (e.g. 2026-W50) when Point 15 Weekly Dharmacakra was last logged."
+        },
+        "dharmacakraToday": {
+          "type": "boolean",
+          "description": "True if Point 15 Weekly Dharmacakra was logged during the current sadhana day, enabling clean undo without multi-day farming."
+        },
+        "chimesEnabled": {
+          "type": "boolean",
+          "description": "Whether gentle in-app audio chimes are enabled."
+        },
+        "remindersEnabled": {
+          "type": "boolean",
+          "description": "Whether daily Morning & Evening Sadhana reminder notifications are enabled."
+        },
+        "morningReminderHour": {
+          "type": "integer",
+          "description": "Morning Sadhana reminder hour (0-23)."
+        },
+        "morningReminderMinute": {
+          "type": "integer",
+          "description": "Morning Sadhana reminder minute (0-59)."
+        },
+        "eveningReminderHour": {
+          "type": "integer",
+          "description": "Evening Sadhana reminder hour (0-23)."
+        },
+        "eveningReminderMinute": {
+          "type": "integer",
+          "description": "Evening Sadhana reminder minute (0-59)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "companionName",
+        "includeMalePoints",
+        "includePurnimaAmavasya",
+        "onboardingCompleted",
+        "physicalVitality",
+        "psychicVitality",
+        "spiritualVitality",
+        "orbitalRadius",
+        "dayStartPhysical",
+        "dayStartPsychic",
+        "dayStartSpiritual",
+        "dayStartOrbitalRadius",
+        "dayStartSadhanas",
+        "incarnationNumber",
+        "daysLivedInCurrentLife",
+        "closestRadiusInCurrentLife",
+        "sadhanasInCurrentLife",
+        "currentStreak",
+        "lotusCrowns",
+        "rebirthPending",
+        "muktiPending",
+        "lastActiveDayKey",
+        "samkalpaDone",
+        "waterHygieneDone",
+        "vyapakaSlots",
+        "fullBathDone",
+        "sentientFoodDone",
+        "fastingModeActive",
+        "morningSadhanaDone",
+        "eveningSadhanaDone",
+        "csdkConductDone",
+        "csdkSeminarDone",
+        "csdkDutyDone",
+        "csdkKiirtanaDone",
+        "weeklyDharmacakraWeekKey",
+        "dharmacakraToday",
+        "chimesEnabled",
+        "remindersEnabled",
+        "morningReminderHour",
+        "morningReminderMinute",
+        "eveningReminderHour",
+        "eveningReminderMinute",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PastLifeRecord": {
+      "title": "PastLifeRecord",
+      "description": "Immutable Samskara journal record archived upon Rebirth or Cosmic Merger (Mukti).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "incarnationNumber": {
+          "type": "integer",
+          "description": "Incarnation Life # completed."
+        },
+        "companionName": {
+          "type": "string",
+          "description": "Companion name during that incarnation."
+        },
+        "daysLived": {
+          "type": "integer",
+          "description": "Total days lived during that incarnation."
+        },
+        "closestRadiusReached": {
+          "type": "integer",
+          "description": "Closest orbital radius achieved (0-100)."
+        },
+        "totalSadhanas": {
+          "type": "integer",
+          "description": "Total Sadhana sessions completed during that incarnation."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["rebirth", "cosmic_merger"],
+          "description": "How the life concluded: rebirth or cosmic_merger."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when archived (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "incarnationNumber",
+        "companionName",
+        "daysLived",
+        "closestRadiusReached",
+        "totalSadhanas",
+        "outcome",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/CompanionProfile"
+      },
+      "description": "Per-user Satvagotchi companion state, daily checklist, vitality meters, and preferences."
+    },
+    "/users/{userId}/pastLives/{lifeId}": {
+      "schema": {
+        "$ref": "#/entities/PastLifeRecord"
+      },
+      "description": "Immutable Past Lives / Samskara history log scoped strictly to each authenticated user."
+    }
+  }
+}

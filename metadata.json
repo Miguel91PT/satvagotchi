@@ -1,0 +1,6 @@
+{
+  "name": "Satvagotchi",
+  "description": "A cozy retro-modern Tamagotchi daily companion for practicing Shrii Shrii Anandamurti's 16 Points with orbital progression, Samskara Rebirth cycles, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
